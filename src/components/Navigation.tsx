@@ -1,0 +1,70 @@
+// Navigation types
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+// Pages 
+import Welcome from '../pages/Welcome';
+import EditTask from '../pages/EditTask';
+import Onboard from '../pages/Onboard';
+import SignUp from '../pages/SignUp';
+import Tasks from '../pages/Tasks';
+import MyJobs from '../pages/MyJobs';
+import Profile from '../pages/Profile';
+import { Ionicons } from '@expo/vector-icons';
+
+// Icons
+// import { Ionicons } from '@expo/vector-icons'
+
+const Stack = createNativeStackNavigator()
+const Tab = createBottomTabNavigator()
+
+type Icons = "person" | "menu" | "home" | "home-outline"
+
+const HomeTabs = () => {
+  return (
+    <Tab.Navigator
+      initialRouteName='Tasks'
+      screenOptions={({ route }) => ({
+        tabBarInactiveTintColor: '#0c1355',
+        tabBarActiveTintColor: '#6f4028',
+        tabBarStyle: {
+          backgroundColor: '#fffdd0'
+        },
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName: Icons = "home";
+          if (route.name === 'Tasks') {
+            iconName = focused ? 'home' : 'home-outline'
+          } else if (route.name === 'MyJobs') {
+            iconName = 'menu'
+          } else if (route.name === 'Profile') {
+            iconName = 'person'
+          }
+          return <Ionicons name={iconName} size={size} color={color} />
+        },
+      })}
+    >
+      <Tab.Screen name="Tasks" component={Tasks} options={{ headerShown: false }} />
+      <Tab.Screen name="MyJobs" component={MyJobs} options={{ headerShown: false }} />
+      <Tab.Screen name="Profile" component={Profile} options={{ headerShown: false }} />
+    </Tab.Navigator>
+  )
+}
+
+const RootNavigator = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName='Onboard'
+      screenOptions={{
+        headerStyle: { backgroundColor: '#fffdd0' },
+      }}
+    >
+      <Stack.Screen name="Welcome" component={Welcome} />
+      <Stack.Screen name="EditTask" component={EditTask} />
+      <Stack.Screen name="Onboard" component={Onboard} options={{ headerShown: false }} />
+      <Stack.Screen name="SignUp" component={SignUp} options={{ headerShown: false }} />
+      <Stack.Screen name="Home" component={HomeTabs} options={{ headerShown: false }} />
+    </Stack.Navigator>
+  )
+}
+
+export default RootNavigator
