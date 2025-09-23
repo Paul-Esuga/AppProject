@@ -12,8 +12,6 @@ import MyJobs from '../pages/MyJobs';
 import Profile from '../pages/Profile';
 import { Ionicons } from '@expo/vector-icons';
 
-// Icons
-// import { Ionicons } from '@expo/vector-icons'
 
 const Stack = createNativeStackNavigator()
 const Tab = createBottomTabNavigator()

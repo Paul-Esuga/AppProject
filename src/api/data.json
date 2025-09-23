@@ -1,0 +1,51 @@
+{
+  "tasks": [
+  {
+    "id": 1,
+    "title": "Grocery Shopping",
+    "tag": {
+      "name": "Shopping",
+      "icon": "cart"
+    },
+    "description":
+      "Need someone to pick up groceries from Walmart. List provided. Should take about 1 hour.",
+    "price": "$25",
+    "time": "2 hours ago"
+  },
+  {
+    "id": 2,
+    "title": "Fix leaky faucet",
+    "tag": {
+      "name": "Handyman",
+      "icon": "hammer"
+    },
+    "description":
+      "Kitchen faucet is dripping constantly. Need a quick fix today if possible.",
+    "price": "$60",
+    "time": "4 hours ago"
+  },
+  {
+    "id": 3,
+    "title": "Package Delivery",
+    "tag": {
+      "name": "Delivery",
+      "icon": "bicycle"
+    },
+    "description":
+      "Deliver small package across town. Must have reliable transportation.",
+    "price": "$25",
+    "time": "2 hours ago"
+  },
+  {
+    "id": 4,
+    "title": "Apartment Cleaning",
+    "tag": {
+      "name": "Cleaning",
+      "icon": "trash-bin"
+    },
+    "description": "Come clean my apartment while I'm gone",
+    "price": "$35",
+    "time": "21 hours ago"
+  }
+]
+}

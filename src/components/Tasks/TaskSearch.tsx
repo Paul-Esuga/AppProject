@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, ScrollView, Image, Pressable, TextInput } from 
 import React from 'react'
 import { useTaskStore } from '../../static/store'
 import css from '../../static/colors'
+import Header from '../Header'
 
 
 const TaskSearch = () => {
@@ -16,9 +17,7 @@ const TaskSearch = () => {
     >
       <View style={styles.subContainer}>
         <View style={styles.searchContainer}>
-          <View style={styles.taskHeader}>
-            <Text style={styles.taskHeaderText}>Available Tasks</Text>
-          </View>
+          <Header title='Available Tasks' />
           <TextInput
             placeholder='Search tasks...'
             style={styles.searchInput}

@@ -2,10 +2,12 @@ import { View, Text, StyleSheet, ScrollView, Image, Pressable } from 'react-nati
 import React from 'react'
 import ProfileCard from '../components/Profile/ProfileCard'
 import Reviews from '../components/Profile/Reviews'
+import Header from '../components/Header'
 
 const Profile = ({ navigation }: any) => {
   return (
     <View style={styles.container}>
+      <Header title={'Profile'} />
       <ProfileCard />
       <Reviews />
     </View>
@@ -19,7 +21,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fffdd0',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 15,
+    padding: 20,
+    paddingTop: 40
   }
 
 })
