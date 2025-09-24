@@ -11,6 +11,7 @@ import Tasks from '../pages/Tasks';
 import MyJobs from '../pages/MyJobs';
 import Profile from '../pages/Profile';
 import { Ionicons } from '@expo/vector-icons';
+import NewTask from '../pages/NewTask';
 
 
 const Stack = createNativeStackNavigator()
@@ -18,10 +19,25 @@ const Tab = createBottomTabNavigator()
 
 type Icons = "person" | "menu" | "home" | "home-outline"
 
+export type naviType = {
+  navigation: any
+}
+
+const TaskStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName='Tasks'
+    >
+      <Stack.Screen name="Tasks" component={Tasks} options={{ headerShown: false }} />
+      <Stack.Screen name="NewTask" component={NewTask} options={{ headerShown: false }} />
+    </Stack.Navigator>
+  )
+}
+
 const HomeTabs = () => {
   return (
     <Tab.Navigator
-      initialRouteName='Tasks'
+      initialRouteName='Tasks Section'
       screenOptions={({ route }) => ({
         tabBarInactiveTintColor: '#0c1355',
         tabBarActiveTintColor: '#6f4028',
@@ -30,7 +46,7 @@ const HomeTabs = () => {
         },
         tabBarIcon: ({ focused, color, size }) => {
           let iconName: Icons = "home";
-          if (route.name === 'Tasks') {
+          if (route.name === 'Tasks Section') {
             iconName = focused ? 'home' : 'home-outline'
           } else if (route.name === 'MyJobs') {
             iconName = 'menu'
@@ -41,7 +57,7 @@ const HomeTabs = () => {
         },
       })}
     >
-      <Tab.Screen name="Tasks" component={Tasks} options={{ headerShown: false }} />
+      <Tab.Screen name="Tasks Section" component={TaskStack} options={{ headerShown: false }} />
       <Tab.Screen name="MyJobs" component={MyJobs} options={{ headerShown: false }} />
       <Tab.Screen name="Profile" component={Profile} options={{ headerShown: false }} />
     </Tab.Navigator>

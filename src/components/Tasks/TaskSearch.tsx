@@ -31,10 +31,9 @@ const TaskSearch = () => {
 }
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
-    backgroundColor: '#fffdd0',
+    backgroundColor: css.cream,
     padding: 15,
     paddingTop: 50,
   },
@@ -53,7 +52,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     padding: 20,
     fontSize: 16,
-    fontWeight: '500'
+    fontWeight: '500',
+    marginBottom: 8
   },
   subContainer: {
     alignItems: 'center',

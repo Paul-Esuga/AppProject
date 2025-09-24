@@ -3,6 +3,7 @@ import React from 'react'
 import ProfileCard from '../components/Profile/ProfileCard'
 import Reviews from '../components/Profile/Reviews'
 import Header from '../components/Header'
+import css from '../static/colors'
 
 const Profile = ({ navigation }: any) => {
   return (
@@ -18,7 +19,7 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#fffdd0',
+    backgroundColor: css.cream,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,

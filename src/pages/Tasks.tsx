@@ -5,13 +5,16 @@ import TagScroll from '../components/Tasks/TagScroll'
 import TaskSection from '../components/Tasks/TaskSection'
 import { tags } from '../static/tags'
 import TaskSearch from '../components/Tasks/TaskSearch'
+import AddTask from '../components/Tasks/AddTask'
+import { naviType } from '../components/Navigation'
 
-const Tasks = () => {
+const Tasks = ({ navigation }: naviType) => {
   return (
     <View style={styles.container}>
       <TaskSearch />
       <TagScroll tags={tags} />
       <TaskSection />
+      <AddTask navigation={navigation} />
 
     </View >
   )

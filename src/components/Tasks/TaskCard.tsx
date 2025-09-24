@@ -5,20 +5,21 @@ import { Ionicons } from '@expo/vector-icons'
 import type { CardType } from '../../static/taskList'
 
 
-const TaskCard = ({ title, tag, description, price, time }: CardType) => {
+const TaskCard = ({ title, category, description, budget, time }: CardType) => {
   return (
     <View style={styles.container}>
       <View style={styles.topSection}>
         <View style={styles.titleSection}>
           <Text style={styles.title}>{title}</Text>
           <View style={styles.tagSection}>
-            <Ionicons name={tag.icon} size={12} color={css.gray} />
-            <Text style={styles.tag}>{tag.name}</Text>
+            <Ionicons name={category.icon} size={12} color={css.gray} />
+            <Text style={styles.tag}>{category.name}</Text>
           </View>
         </View>
-        <Text style={styles.price}>{price}</Text>
+        <Text style={styles.price}>{budget}</Text>
       </View>
       <Text style={styles.description}>{description}</Text>
+
       <View style={styles.bottomSection}>
         <Text style={styles.time}>{time}</Text>
         <Pressable>
