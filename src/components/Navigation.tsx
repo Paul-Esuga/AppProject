@@ -12,12 +12,13 @@ import MyJobs from '../pages/MyJobs';
 import Profile from '../pages/Profile';
 import { Ionicons } from '@expo/vector-icons';
 import NewTask from '../pages/NewTask';
+import Messages from '../pages/Messages';
 
 
 const Stack = createNativeStackNavigator()
 const Tab = createBottomTabNavigator()
 
-type Icons = "person" | "menu" | "home" | "home-outline"
+type Icons = "person" | 'person-outline' | "menu" | "menu-outline" | "home" | "home-outline" | 'chatbox' | 'chatbox-outline'
 
 export type naviType = {
   navigation: any
@@ -49,9 +50,11 @@ const HomeTabs = () => {
           if (route.name === 'Tasks Section') {
             iconName = focused ? 'home' : 'home-outline'
           } else if (route.name === 'MyJobs') {
-            iconName = 'menu'
+            iconName = focused ? 'menu' : 'menu-outline'
+          } else if (route.name === 'Messages') {
+            iconName = focused ? 'chatbox' : 'chatbox-outline'
           } else if (route.name === 'Profile') {
-            iconName = 'person'
+            iconName = focused ? 'person' : 'person-outline'
           }
           return <Ionicons name={iconName} size={size} color={color} />
         },
@@ -59,6 +62,7 @@ const HomeTabs = () => {
     >
       <Tab.Screen name="Tasks Section" component={TaskStack} options={{ headerShown: false }} />
       <Tab.Screen name="MyJobs" component={MyJobs} options={{ headerShown: false }} />
+      <Tab.Screen name="Messages" component={Messages} options={{ headerShown: false }} />
       <Tab.Screen name="Profile" component={Profile} options={{ headerShown: false }} />
     </Tab.Navigator>
   )

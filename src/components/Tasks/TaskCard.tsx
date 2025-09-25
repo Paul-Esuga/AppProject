@@ -3,9 +3,14 @@ import React from 'react'
 import css from '../../static/colors'
 import { Ionicons } from '@expo/vector-icons'
 import type { CardType } from '../../static/taskList'
+import { useMutation } from '@tanstack/react-query'
+import { addToJobs } from '../../api/api'
 
 
 const TaskCard = ({ title, category, description, budget, time }: CardType) => {
+  const mutation = useMutation({
+    mutationFn: addToJobs
+  })
   return (
     <View style={styles.container}>
       <View style={styles.topSection}>
@@ -22,7 +27,22 @@ const TaskCard = ({ title, category, description, budget, time }: CardType) => {
 
       <View style={styles.bottomSection}>
         <Text style={styles.time}>{time}</Text>
-        <Pressable>
+        <Pressable
+          onPress={() => {
+            mutation.mutate({
+              title,
+              tag: {
+                icon: category.icon,
+                name: category.name
+              },
+              customer: 'Rogers',
+              status: 'Great',
+              description,
+              budget,
+              time: ''
+            })
+          }}
+        >
           <Text style={styles.button}>Accept Task</Text>
         </Pressable>
       </View>

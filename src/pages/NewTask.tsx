@@ -3,12 +3,13 @@ import React from 'react'
 import Header from '../components/Header'
 import css from '../static/colors'
 import TaskForm from '../components/Tasks/TaskForm'
+import { naviType } from '../components/Navigation'
 
-const NewTask = () => {
+const NewTask = ({ navigation }: naviType) => {
   return (
     <View style={styles.container}>
       <Header title='Post New Task' />
-      <TaskForm />
+      <TaskForm navigation={navigation} />
     </View>
   )
 }

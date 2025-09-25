@@ -3,7 +3,7 @@ import { tagType } from "./taskList";
 
 const sampleTag: tagType = {
   name: "Select a category...",
-  icon: "",
+  icon: "alert",
 };
 
 type AuthenticationType = {
@@ -60,7 +60,7 @@ export type taskT = {
 const sampleTask: taskT = {
   title: "",
   category: {
-    icon: "",
+    icon: "alert",
     name: "Select a category...",
   },
   description: "",

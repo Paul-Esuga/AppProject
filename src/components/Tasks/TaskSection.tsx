@@ -1,7 +1,6 @@
 import { View, Text, FlatList } from 'react-native'
 import React from 'react'
 import TaskCard from './TaskCard'
-import { taskList } from '../../static/taskList'
 import { CardType } from '../../static/taskList'
 import { useQuery } from '@tanstack/react-query'
 import { fetchTasks } from '../../api/api'
@@ -14,7 +13,7 @@ const TaskSection = () => {
   const { data, isError, isLoading, error, isSuccess } = useQuery({
     queryKey: ['tasks'],
     queryFn: fetchTasks,
-    refetchInterval: 1000 * 60 * 1,
+    refetchInterval: 1000 * 1 * 1,
     // onSuccess: () => {console.log('fetch')}
 
   })
@@ -32,7 +31,6 @@ const TaskSection = () => {
         style={{ height: 495, paddingTop: 10, marginTop: 10, paddingHorizontal: 8 }}
       ></FlatList>
       {/* <TaskCard /> */}
-      <Text>{error?.message}</Text>
     </View>
   )
 }

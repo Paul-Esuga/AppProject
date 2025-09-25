@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons'
 import type { JobCardType } from '../../static/taskList'
 
 
-const TaskCard = ({ title, tag, customer, status, price, time }: JobCardType) => {
+const JobCard = ({ title, tag, customer, status, budget, time }: JobCardType) => {
   return (
     <View style={styles.container}>
       <View style={styles.topSection}>
@@ -16,7 +16,7 @@ const TaskCard = ({ title, tag, customer, status, price, time }: JobCardType) =>
             <Text style={styles.tag}>{tag.name}</Text>
           </View>
         </View>
-        <Text style={styles.price}>{price}</Text>
+        <Text style={styles.price}>{budget}</Text>
       </View>
       <Text style={styles.description}>Customer: {customer}</Text>
       <Text style={styles.description}>Status: {status}</Text>
@@ -104,4 +104,4 @@ const styles = StyleSheet.create({
   }
 })
 
-export default TaskCard
+export default JobCard
