@@ -1,12 +1,23 @@
-import { View, Text } from 'react-native'
+import { View, StyleSheet, Text } from 'react-native'
 import React from 'react'
+import css from '../static/colors'
+import { naviType } from '../components/Navigation'
 
-const Messages = () => {
+const Messages = ({ navigation }: naviType) => {
   return (
-    <View>
+    <View style={styles.container}>
       <Text>Messages</Text>
-    </View>
+    </View >
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: css.cream,
+    padding: 15,
+    paddingTop: 50,
+  }
+})
 
 export default Messages

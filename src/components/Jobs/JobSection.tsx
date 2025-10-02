@@ -14,7 +14,7 @@ const JobSection = () => {
   const query = useQuery({
     queryKey: ["jobs"],
     queryFn: fetchJobs,
-    refetchInterval: 1000 * 1 * 1,
+    refetchInterval: 1000 * 60 * 2,
     refetchOnMount: true
   })
   const renderItem = ({ item }: itemType) => <JobCard title={item.title} tag={item.tag} customer={item.customer} status={item.status} budget={item.budget} time={item.time} />

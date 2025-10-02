@@ -10,6 +10,7 @@ const css = {
   gray: "#47474a",
   black: "#000",
   white: "#fff",
+  redwine: "#BB2D26",
 };
 
 export default css;

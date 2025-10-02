@@ -7,23 +7,79 @@ const sampleTag: tagType = {
 };
 
 type AuthenticationType = {
+  name: string;
+  setName: (val: string) => void;
   email: string;
   setEmail: (val: string) => void;
   password: string;
   setPassword: (val: string) => void;
+  passwordCheck: string;
+  setPasswordCheck: (val: string) => void;
+  invalid: boolean;
+  setInvalid: (val: boolean) => void;
+  canCreate: boolean;
+  setCanCreate: (val: boolean) => void;
+  checkForm: boolean;
+  setCheckForm: (val: boolean) => void;
+  accountSelected: number;
+  setAccountSelected: (val: number) => void;
+  accountType: string;
+  setAccountType: (val: string) => void;
 };
 
 export const useAuthenticationStore = create<AuthenticationType>()((set) => ({
+  name: "",
+  setName: (val) => {
+    set((state) => {
+      return { name: val };
+    });
+  },
   email: "",
   setEmail: (val) => {
     set((state) => {
-      return { email: state.email + val };
+      return { email: val };
     });
   },
   password: "",
   setPassword: (val) => {
     set((state) => {
-      return { password: state.password + val };
+      return { password: val };
+    });
+  },
+  passwordCheck: "",
+  setPasswordCheck: (val) => {
+    set((state) => {
+      return { passwordCheck: val };
+    });
+  },
+  invalid: false,
+  setInvalid: (val) => {
+    set((state) => {
+      return { invalid: val };
+    });
+  },
+  canCreate: false,
+  setCanCreate: (val) => {
+    set((state) => {
+      return { canCreate: val };
+    });
+  },
+  checkForm: false,
+  setCheckForm: (val) => {
+    set((state) => {
+      return { canCreate: val };
+    });
+  },
+  accountSelected: 0,
+  setAccountSelected: (val) => {
+    set((state) => {
+      return { accountSelected: val };
+    });
+  },
+  accountType: "",
+  setAccountType: (val) => {
+    set((state) => {
+      return { accountType: val };
     });
   },
 }));
@@ -121,3 +177,8 @@ export const useNewTaskStore = create<newTaskType>()((set) => ({
     });
   },
 }));
+
+export type LoginType = {
+  email: string;
+  password: string;
+};

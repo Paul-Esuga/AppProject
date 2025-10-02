@@ -13,7 +13,7 @@ const TaskSection = () => {
   const { data, isError, isLoading, error, isSuccess } = useQuery({
     queryKey: ['tasks'],
     queryFn: fetchTasks,
-    refetchInterval: 1000 * 1 * 1,
+    refetchInterval: 1000 * 60 * 2,
     // onSuccess: () => {console.log('fetch')}
 
   })

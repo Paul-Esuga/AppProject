@@ -6,13 +6,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Welcome from '../pages/Welcome';
 import EditTask from '../pages/EditTask';
 import Onboard from '../pages/Onboard';
-import SignUp from '../pages/SignUp';
 import Tasks from '../pages/Tasks';
 import MyJobs from '../pages/MyJobs';
 import Profile from '../pages/Profile';
 import { Ionicons } from '@expo/vector-icons';
 import NewTask from '../pages/NewTask';
 import Messages from '../pages/Messages';
+import Login from '../pages/Login';
+import SignUp from '../pages/CreateAccount';
+import CreateAccount from '../pages/CreateAccount';
 
 
 const Stack = createNativeStackNavigator()
@@ -79,7 +81,8 @@ const RootNavigator = () => {
       <Stack.Screen name="Welcome" component={Welcome} />
       <Stack.Screen name="EditTask" component={EditTask} />
       <Stack.Screen name="Onboard" component={Onboard} options={{ headerShown: false }} />
-      <Stack.Screen name="SignUp" component={SignUp} options={{ headerShown: false }} />
+      <Stack.Screen name="Login" component={Login} options={{ headerShown: false }} />
+      <Stack.Screen name="CreateAccount" component={CreateAccount} options={{ headerShown: false }} />
       <Stack.Screen name="Home" component={HomeTabs} options={{ headerShown: false }} />
     </Stack.Navigator>
   )

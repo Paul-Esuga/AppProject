@@ -13,7 +13,12 @@ const Onboard = ({ navigation }: any) => {
         <Text style={styles.textSubHeading}>Everything at your fingertips</Text>
       </View>
       <Pressable
-        onPress={() => { navigation.navigate('SignUp') }}
+        onPress={() => {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }]
+          })
+        }}
         style={styles.button}
       >
         <Text style={styles.buttonText}>Proceed</Text>
